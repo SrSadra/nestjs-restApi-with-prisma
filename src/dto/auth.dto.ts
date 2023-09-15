@@ -10,4 +10,10 @@ export class dto {
     @IsNotEmpty()
     @IsString()
     password : string;
+
+    @IsNotEmpty()
+    firstname : string;
+
+    @IsNotEmpty()
+    lastname : string;
 }

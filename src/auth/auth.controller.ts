@@ -1,5 +1,6 @@
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Get, Post } from "@nestjs/common";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Body, Controller, Get, HttpCode, HttpStatus, Post } from "@nestjs/common";
 import { dto } from "src/dto";
 import { authService } from './auth.service';
 
@@ -14,13 +15,15 @@ export class authController{
     }
 
     @Post("signup")
-    signUp(@Body()dt : dto ){
-        return this.authS.signup(dt);
+    async signUp(@Body()dt : dto ){
+        return await this.authS.signup(dt);
     }
 
+
+    // @HttpCode(HttpStatus.OK)
     @Post("signin")
-    signIn(){
-        
+    async signIn(@Body() dt : dto){
+        return await this.authS.signIn(dt);
     }
 
 }

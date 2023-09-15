@@ -1,9 +1,11 @@
 /* eslint-disable prettier/prettier */
 import { Module } from "@nestjs/common";
+import { userController } from './user.controller';
 
 
-
-@Module({})
+@Module({
+    controllers : [userController]
+})
 export class userModule {
 
 }
