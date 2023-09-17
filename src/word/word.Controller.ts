@@ -1,25 +1,37 @@
 /* eslint-disable prettier/prettier */
-import { Controller, Delete, Get, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Post, Request, UseGuards } from "@nestjs/common";
 import { ACGuard, UseRoles } from "nest-access-control";
 import { wordDto } from "src/dto";
-import { jwtAuthGuard } from './../auth/guards/jwt.guard';
+import { jwtAuthGuard, payloadGuard } from './../auth/guards/index'
+// import { Request } from 'express';
+import { wordService } from './word.service';
+
+
+
 
 @Controller()
 export class wordController {
-
+    constructor(private readonly wordSer : wordService){}
+    
     @Get()
     getAllWords(){
 
     }
 
-    @UseGuards(jwtAuthGuard)
-    @Post()
-    requestWord(word : wordDto){
-        
+    @UseGuards(jwtAuthGuard , payloadGuard)
+    @Post("requestword")
+    async requestWord(@Body() newword : wordDto , @Request() req){
+        console.log(req);
+        return await this.wordSer.requestWord(newword , req.user.id);
     }
 
     @UseGuards(jwtAuthGuard)
     @Post()
+    @UseRoles({
+        possession : "any",
+        action : "create",
+        resource : "word"
+    })
     createWord(){
 
     }
@@ -30,7 +42,7 @@ export class wordController {
     @UseRoles({
         possession : "any", // delete "any" of words
         action : "delete",
-        resource : "delete-word" // it refrence to rbac-policy that we created
+        resource : "word" // it refrence to rbac-policy that we created
     })
     deleteWord(){
 

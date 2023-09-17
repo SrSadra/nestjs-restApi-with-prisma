@@ -4,12 +4,11 @@ import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 
 export class wordDto {
-    @IsNotEmpty()
+    @IsNotEmpty({message : "word should not be empty"})
     @IsString()
     word : string;
 
     @IsNotEmpty()
-    @IsString()
     translates : translate[];
 }
 
@@ -18,8 +17,6 @@ class translate {
     @IsString()
     translate : string
 
-    @IsNotEmpty()
-    @IsString()
     @IsOptional()
     examples : example[];
 }

@@ -80,7 +80,7 @@ export class authService{
     async jwtSign(email : string , userId : number): Promise<string>{
         const payload = {id : userId , email}//id sub
         return await this.jwt.signAsync(payload ,{
-            expiresIn : '15m',
+            expiresIn : '60m',
             secret : this.config.get("JWT_SECRET")
         });
     }

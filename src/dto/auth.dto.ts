@@ -11,9 +11,9 @@ export class dto {
     @IsString()
     password : string;
 
-    @IsNotEmpty()
+    // @IsNotEmpty()
     firstname : string;
 
-    @IsNotEmpty()
+    // @IsNotEmpty()
     lastname : string;
 }

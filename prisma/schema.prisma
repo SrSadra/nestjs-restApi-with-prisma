@@ -85,7 +85,7 @@ model RequestWord{
   wordId Int @unique
   word Word @relation(fields: [wordId] , references: [id])
 
-  creatorId Int
+  creatorId Int 
   creator User @relation(fields: [creatorId] , references: [id])
 
   status Status
