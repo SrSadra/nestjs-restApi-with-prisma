@@ -2,10 +2,10 @@
 import { wordController } from './word.Controller';
 import { wordService } from './word.service';
 import { Module } from "@nestjs/common";
-import { JwtService } from '@nestjs/jwt';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
-    imports : [JwtService],
+    imports : [JwtModule],
     controllers : [wordController],
     providers : [wordService]
 })

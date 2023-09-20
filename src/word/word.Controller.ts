@@ -45,7 +45,7 @@ export class wordController {
         resource : "word" // it refrence to rbac-policy that we created
     })
     deleteWord(){
-
+        
     }
     
 }

@@ -13,9 +13,11 @@ rbac_policy.grant(Roles.User)// grant is for which role we want to set its acces
     .createAny("word") // can create any words
     .updateAny("word") // words
     .deleteAny("word") // words
+    .readAny("word") // words
     .readAny("userDetail") // read any user info
 .grant(Roles.Manager)
     .extend(Roles.Admin)
+    .updateAny("user") // promote users
     // .read("userDetail") // admins info
     // .update() // admin update 
     // .delete() // delete user

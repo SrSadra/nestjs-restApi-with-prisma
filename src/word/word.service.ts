@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { Injectable } from "@nestjs/common";
 import {  wordDto } from "src/dto";
-import { Status , Word } from '@prisma/client'; // use npx prisma generate to access models and enums inside prisma as type
+import { Status} from '@prisma/client'; // use npx prisma generate to access models and enums inside prisma as type
 import { prismaService } from './../prisma/prisma.service';
 
 
@@ -41,23 +41,3 @@ export class wordService {
 }
 
 
-
-// async createWordWithTranslation(wordDto: WordDto): Promise<Word> {
-//     // Create the word
-//     const word = await this.prisma.word.create({
-//       data: {
-//         word: wordDto.word,
-//       },
-//     });
-
-//     // Create the translation associated with the word
-//     await this.prisma.translate.create({
-//       data: {
-//         translate: wordDto.translation,
-//         wordId: word.id,
-//       },
-//     });
-
-//     return word;
-//   }
-// }
