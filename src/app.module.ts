@@ -1,3 +1,5 @@
+import { adminModule } from './admin/admin.module';
+import { managerModule } from './manager/manager.module';
 import { JwtModule } from '@nestjs/jwt';
 /* eslint-disable prettier/prettier */
 import { prismaModule } from './prisma/prisma.module';
@@ -17,7 +19,7 @@ import { payloadGuard } from './auth/guards/auth.guard';
 
 
 @Module({
-  imports: [authModule, userModule ,bookmarkModule, prismaModule, wordModule,
+  imports: [authModule, userModule ,bookmarkModule, prismaModule, wordModule,managerModule, adminModule,
     ConfigModule.forRoot({
       isGlobal: true // because we want configService maybe in all of our classes we should make it global (if we use @global that makes all other import global as well)
     },

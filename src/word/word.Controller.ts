@@ -18,14 +18,14 @@ export class wordController {
 
     }
 
-    @UseGuards(jwtAuthGuard , payloadGuard)
+    @UseGuards(jwtAuthGuard)
     @Post("requestword")
     async requestWord(@Body() newword : wordDto , @Request() req){
         console.log(req);
         return await this.wordSer.requestWord(newword , req.user.id);
     }
 
-    @UseGuards(jwtAuthGuard)
+    @UseGuards(jwtAuthGuard , ACGuard)
     @Post()
     @UseRoles({
         possession : "any",
@@ -37,7 +37,7 @@ export class wordController {
     }
 
 
-    @UseGuards(jwtAuthGuard , ACGuard)
+    @UseGuards(jwtAuthGuard , ACGuard) // acguard is for using rbac strategy we have
     @Delete()
     @UseRoles({
         possession : "any", // delete "any" of words

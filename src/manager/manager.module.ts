@@ -1,3 +1,4 @@
+import { JwtModule } from '@nestjs/jwt';
 /* eslint-disable prettier/prettier */
 import { Module } from "@nestjs/common";
 import { managerController } from './manager.controller';

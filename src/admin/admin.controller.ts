@@ -17,4 +17,9 @@ export class adminControler {
     requestedWord(){
         return this.adminS.getRequestedWords();
     }
+
+    @Get("/users")
+    async getUsers(){
+        return await this.adminS.getUsers();
+    }
 }

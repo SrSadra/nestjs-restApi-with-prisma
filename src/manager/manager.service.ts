@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { Injectable } from "@nestjs/common";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 import { Roles } from "src/auth/enum/roles.enum";
 import { prismaService } from "src/prisma/prisma.service";
 
@@ -17,7 +17,7 @@ export class managerService {
                 }
             });
             if (!user){
-                throw new Error("user doesnt exist");
+                throw new ForbiddenException("user doesnt exist");
             }
             const updatedUser = await this.prisma.user.update({
                 where : {
@@ -30,7 +30,7 @@ export class managerService {
             return updatedUser;
 
         }catch(err){
-            throw new Error("user doesnt exist");
+            throw new ForbiddenException("user doesnt exist");
         }
 
     }
@@ -42,5 +42,31 @@ export class managerService {
             }
         });
         return admins; 
+    }
+
+    async demoteAdmin(email : string){
+        try{
+            const admin = await this.prisma.user.findUnique({
+                where: {
+                    email
+                }
+            });
+            if (!admin){
+                throw new ForbiddenException("user doesnt exist");
+            }
+            const updatedUser = await this.prisma.user.update({
+                where: {
+                    email
+                },
+                data : {
+                    role : Roles.User
+                }
+                
+            })
+            return updatedUser;
+        }catch(err){
+            throw new ForbiddenException("user doesnt exist")
+        }
+
     }
 }

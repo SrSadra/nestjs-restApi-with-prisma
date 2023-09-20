@@ -11,4 +11,9 @@ export class adminService {
         const words = await this.prismaS.requestWord.findMany();
         console.log(words);
     }
+
+    async getUsers(){
+        const users = await this.prismaS.user.findMany();
+        return users;
+    }
 }
