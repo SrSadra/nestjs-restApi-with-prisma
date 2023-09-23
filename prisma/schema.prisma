@@ -23,7 +23,7 @@ model User {
   firstname String?
   lastname String?
 
-  role String @default("User")
+  role String @default("USER")
 
   bookmarks Bookmark[]
   requestedWord RequestWord[]

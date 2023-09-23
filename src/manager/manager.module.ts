@@ -5,7 +5,7 @@ import { managerController } from './manager.controller';
 import { managerService } from './manager.service';
 
 @Module({
-    imports : [],
+    imports : [JwtModule], // bc we used jwtservice in rolesGuard
     controllers : [managerController],
     providers : [managerService]
 })

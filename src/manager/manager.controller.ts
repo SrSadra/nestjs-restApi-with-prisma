@@ -1,34 +1,43 @@
 /* eslint-disable prettier/prettier */
-import { Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
+import { Controller, Get, Param, ParseUUIDPipe, Post, UseGuards } from "@nestjs/common";
 import { ACGuard, UseRoles } from "nest-access-control";
 import { managerService } from './manager.service';
 import { jwtAuthGuard } from './../auth/guards/jwt.guard';
+import { Roles } from "src/auth/enum/roles.enum";
+import { Role } from "src/auth/decorators";
+import { rolesGuard } from "src/auth/guards/roles.guard";
+import { emailPipe } from "src/auth/pipes";
 
 
 
 
-// @UseGuards(jwtAuthGuard) // we use these guard after controller so we controll-scope the guards
+@UseGuards(jwtAuthGuard) // we use these guard after controller so we controll-scope the guards
+@UseGuards(rolesGuard)
 @Controller("manager")
 export class managerController {
-    constructor(private managerS : managerService){}
+    constructor(private readonly managerS : managerService){}
 
     
-    @UseRoles({
-        possession : "any",
-        action : "update",
-        resource : "user"
-    })
+    // @UseRoles({
+    //     possession : "any",
+    //     action : "update",
+    //     resource : "user"
+    // })
+    @Role(Roles.Manager)
     @Post("promote/:email")
-    async promoteUser(@Param("email") email : string){// this is temporal
+    async promoteUser(@Param("email" , new emailPipe()) email : string){// this is temporal
         return await this.managerS.promoteUser(email);
     }
 
-    @UseGuards(jwtAuthGuard, ACGuard)
-    @UseRoles({
-        possession: "any",
-        action : "read",
-        resource : "admin"
-    })
+    // @UseGuards(ACGuard)
+
+    // @UseRoles({
+    //     resource : "admin",
+    //     action: "read",
+    //     possession : "any"
+    // })
+
+    @Role(Roles.Manager)
     @Get("admins")
     async getAdmins(){
         console.log("asdd");
@@ -36,13 +45,14 @@ export class managerController {
     }
 
 
-    @UseRoles({
-        possession : "any",
-        action : "update",
-        resource : "admin"
-    })
+//     @UseRoles({
+//         possession : "any",
+//         action : "update",
+//         resource : "admin"
+//     })
+    @Role(Roles.Manager)
     @Post("demote/:email")
-    async demoteAdmin(@Param("email") email : string){
+    async demoteAdmin(@Param("email" , new emailPipe()) email : string){
         return await this.managerS.demoteAdmin(email);
     }
 }

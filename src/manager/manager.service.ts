@@ -10,7 +10,6 @@ export class managerService {
     constructor(private readonly prisma : prismaService){}
 
     async promoteUser(email : string){ // this is temporaly
-        try{
             const user = await this.prisma.user.findUnique({
                 where : {
                     email
@@ -18,6 +17,9 @@ export class managerService {
             });
             if (!user){
                 throw new ForbiddenException("user doesnt exist");
+            }
+            if (user.role == Roles.Admin){
+                throw new ForbiddenException("user is already admin!");
             }
             const updatedUser = await this.prisma.user.update({
                 where : {
@@ -28,11 +30,6 @@ export class managerService {
                 }
             })
             return updatedUser;
-
-        }catch(err){
-            throw new ForbiddenException("user doesnt exist");
-        }
-
     }
 
     async getAdmins(){
