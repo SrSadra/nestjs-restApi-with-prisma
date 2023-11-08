@@ -38,6 +38,22 @@ export class wordService {
         console.log(requestedWord);
         return true;
     }
+
+    async getWord(word : string){
+      const findword = await this.prisma.requestWord.findFirst({
+        where : {
+          word : {
+            word
+          },
+          status : Status.ACEPTED
+        }
+      })
+      if (!findword){
+        throw new Error("can not find!");
+      }
+      return findword;
+    }
+
 }
 
 

@@ -1,14 +1,19 @@
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Delete, Get, Post, Request, UseGuards } from "@nestjs/common";
-import { ACGuard, UseRoles } from "nest-access-control";
+import { Body, Controller, Get, Post, Query, Request, UseGuards } from "@nestjs/common";
+// import { ACGuard, UseRoles } from "nest-access-control";
 import { wordDto } from "src/dto";
-import { jwtAuthGuard, payloadGuard } from './../auth/guards/index'
+import { jwtAuthGuard } from './../auth/guards/index'
 // import { Request } from 'express';
 import { wordService } from './word.service';
+import {ApiCreatedResponse , ApiBadRequestResponse , ApiTags , ApiResponse , ApiOperation , ApiBody  } from "@nestjs/swagger"
+
+interface findWord { // temporary
+    name : string,
+    id : number
+}
 
 
-
-
+@ApiTags("words route")
 @Controller()
 export class wordController {
     constructor(private readonly wordSer : wordService){}
@@ -20,32 +25,35 @@ export class wordController {
 
     @UseGuards(jwtAuthGuard)
     @Post("requestword")
+    @ApiCreatedResponse({
+        description : "if new word can be succsessfuly requested it gives us true otherwise false",
+        type : Boolean
+    })
+    @ApiResponse({
+        status : "4XX",
+        description : "failure in connecting to db or bad request"
+    })
+    @ApiOperation({
+        summary : "users can create new word and translation and the request will be controlled by admins"
+    })
+    @ApiBody({
+        type : wordDto,
+        description : "requested word and its translation/s"
+    })
     async requestWord(@Body() newword : wordDto , @Request() req){
         console.log(req);
         return await this.wordSer.requestWord(newword , req.user.id);
     }
 
-    @UseGuards(jwtAuthGuard , ACGuard)
-    @Post()
-    @UseRoles({
-        possession : "any",
-        action : "create",
-        resource : "word"
-    })
-    createWord(){
 
+
+
+    @Get("dictionary/word")
+    async getWord(@Query() query : findWord){
+        return await this.wordSer.getWord(query.name);
     }
 
 
-    @UseGuards(jwtAuthGuard , ACGuard) // acguard is for using rbac strategy we have
-    @Delete()
-    @UseRoles({
-        possession : "any", // delete "any" of words
-        action : "delete",
-        resource : "word" // it refrence to rbac-policy that we created
-    })
-    deleteWord(){
-        
-    }
+
     
 }
