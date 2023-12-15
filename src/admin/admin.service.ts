@@ -1,14 +1,22 @@
 /* eslint-disable prettier/prettier */
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { Status } from '@prisma/client';
 import { prismaService } from './../prisma/prisma.service';
+import {CACHE_MANAGER } from "@nestjs/cache-manager"
+import {Cache} from "cache-manager"
 
 @Injectable()
 export class adminService {
-    constructor(private readonly prismaS : prismaService){}
+    constructor(private readonly prismaS : prismaService
+       , @Inject(CACHE_MANAGER) private readonly cacheManager : Cache
+       ){}
 
     async getRequestedWords(){
         const words = await this.prismaS.requestWord.findMany();
+        this.cacheManager.set("request-words" , words , 10); // third arg is ttl 
+        const words2 = this.cacheManager.get("request-words");
+        console.log(words2);
+        this.cacheManager.del("request-words");
         console.log(words);
     }
 

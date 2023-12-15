@@ -1,11 +1,12 @@
 import { dto, updateDto } from './../dto/auth.dto';
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Put, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Put, Req, UseGuards, UseInterceptors  } from "@nestjs/common";
 // import { AuthGuard } from "@nestjs/passport";
 import { Request } from "express";
 import { jwtAuthGuard } from './../auth/guards/index';
 import { userService } from './user.service';
 import {ApiOperation , ApiResponse , ApiBody} from "@nestjs/swagger"
+import { CacheTTL , CacheInterceptor } from '@nestjs/cache-manager';
 
 @Controller('users')
 export class userController{
@@ -49,6 +50,8 @@ export class userController{
 
 
     @Get("user/:id") // mysql
+    // @UseInterceptors(CacheInterceptor) // another way to use cahcing . this will send us same response using cache & not processing service at all (but for graphql it will not work)
+    // @CacheTTL(100) // this is optional 
     async getUser(@Param("id") id : number){
         return await this.userSer.getUser(id);
     }

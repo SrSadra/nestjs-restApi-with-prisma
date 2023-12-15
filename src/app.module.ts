@@ -5,7 +5,7 @@ import { prismaModule } from './prisma/prisma.module';
 import { bookmarkModule } from './bookmark/bookmark.module';
 import { userModule } from './user/user.module';
 import { authModule } from './auth/auth.module';
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -18,6 +18,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from 'typeorm/entities/User';
 import { Profile } from 'typeorm/entities/Profile';
 import { ProfileModule } from './user/profile/profile.module';
+import {CacheModule} from "@nestjs/cache-manager"
+import { LoggerMiddleware } from 'middleware';
+import { ControllerService } from './logger/controller/controller.service';
+import { LoggerService } from './logger/logger/logger.service';
+import { LoggerService } from './logger/logger.service';
+import { LoggerModule } from './logger/logger.module';
+import { LoggerService } from './logger/logger.service';
 
 
 @Module({
@@ -42,10 +49,22 @@ import { ProfileModule } from './user/profile/profile.module';
       synchronize: true, // if we modify any entities it update synchronozily tables in db
     }),
     inject: [ConfigService],
-  }), 
+  })
+  , 
+  CacheModule.register({
+    ttl : 60, //amount of time data stored in cache and then avicted 
+    max : 1000, // number of items stored in cache at once
+    isGlobal : true
+  }), LoggerModule
   ],
   controllers: [AppController],
-  providers: [AppService
+  providers: [AppService, ControllerService, LoggerService
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(LoggerMiddleware)
+      .forRoutes("auth"); // if you want use this middleware for every route use *
+  }
+}

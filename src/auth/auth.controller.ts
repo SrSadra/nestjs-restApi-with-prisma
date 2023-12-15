@@ -5,14 +5,10 @@ import { dto } from "src/dto";
 import { authService } from './auth.service';
 
 
-@Controller({})
+@Controller("auth")
 export class authController{
     constructor(readonly authS : authService){}
 
-    @Get()
-    mainPage(){
-        
-    }
 
     @Post("signup")
     async signUp(@Body()dt : dto ){
