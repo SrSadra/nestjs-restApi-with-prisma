@@ -1,15 +1,15 @@
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Get, Post, Query, Request, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Post, Query, Req, Res, UseGuards } from "@nestjs/common";
 // import { ACGuard, UseRoles } from "nest-access-control";
 import { wordDto } from "src/dto";
 import { jwtAuthGuard } from './../auth/guards/index'
 // import { Request } from 'express';
 import { wordService } from './word.service';
-import {ApiCreatedResponse , ApiBadRequestResponse , ApiTags , ApiResponse , ApiOperation , ApiBody  } from "@nestjs/swagger"
+import {ApiCreatedResponse  , ApiTags , ApiResponse , ApiOperation , ApiBody  } from "@nestjs/swagger"
+import { Request, Response } from "express";
 
 interface findWord { // temporary
     name : string,
-    id : number
 }
 
 
@@ -40,7 +40,7 @@ export class wordController {
         type : wordDto,
         description : "requested word and its translation/s"
     })
-    async requestWord(@Body() newword : wordDto , @Request() req){
+    async requestWord(@Body() newword : wordDto , @Req() req){
         console.log(req);
         return await this.wordSer.requestWord(newword , req.user.id);
     }
@@ -49,8 +49,9 @@ export class wordController {
 
 
     @Get("dictionary/word")
-    async getWord(@Query() query : findWord){
-        return await this.wordSer.getWord(query.name);
+    async getWord(@Query() query : findWord , @Req() req : Request , @Res() res : Response){
+        console.log(query.name);
+        return await this.wordSer.getWord(query.name , req , res);
     }
 
 

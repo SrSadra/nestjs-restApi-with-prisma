@@ -21,12 +21,13 @@ export class adminControler {
     }
 
         // @UseGuards(jwtAuthGuard , ACGuard)
-    @Put("requestword/accept/:wordId")
+    
         // @UseRoles({
         //     possession : "any",
         //     action : "create",
         //     resource : "word"
         // })
+    @Put("requestword/accept/:wordId")
     async acceptWord(@Param("wordId" , new ParseIntPipe()) wordId : number){
         return await this.adminS.acceptWord(wordId);
     }

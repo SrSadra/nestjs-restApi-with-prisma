@@ -19,12 +19,9 @@ import { User } from 'typeorm/entities/User';
 import { Profile } from 'typeorm/entities/Profile';
 import { ProfileModule } from './user/profile/profile.module';
 import {CacheModule} from "@nestjs/cache-manager"
-import { LoggerMiddleware } from 'middleware';
-import { ControllerService } from './logger/controller/controller.service';
-import { LoggerService } from './logger/logger/logger.service';
-import { LoggerService } from './logger/logger.service';
+import { LoggerMiddleware } from 'src/middleware';
 import { LoggerModule } from './logger/logger.module';
-import { LoggerService } from './logger/logger.service';
+import { MongooseModule } from '@nestjs/mongoose';
 
 
 @Module({
@@ -55,11 +52,19 @@ import { LoggerService } from './logger/logger.service';
     ttl : 60, //amount of time data stored in cache and then avicted 
     max : 1000, // number of items stored in cache at once
     isGlobal : true
-  }), LoggerModule
-  ],
+  }), 
+  LoggerModule
+  ,
+  MongooseModule.forRootAsync({ // must be async for using this configures
+    imports: [ConfigModule] , 
+    useFactory : (configSer : ConfigService) => ({
+      uri : configSer.get("MONGOODB_URL")
+    }),
+    inject : [ConfigService]
+})]
+ ,
   controllers: [AppController],
-  providers: [AppService, ControllerService, LoggerService
-  ],
+  providers: [AppService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

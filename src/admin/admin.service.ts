@@ -35,6 +35,7 @@ export class adminService {
             status : Status.ACEPTED
           }
         })
+        //delete
         return findWord;
       }
 

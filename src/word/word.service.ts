@@ -3,11 +3,12 @@ import { Injectable } from "@nestjs/common";
 import {  wordDto } from "src/dto";
 import { Status} from '@prisma/client'; // use npx prisma generate to access models and enums inside prisma as type
 import { prismaService } from './../prisma/prisma.service';
-
+import { LoggerService } from './../logger/logger.service';
+import { Request , Response } from "express";
 
 @Injectable()
 export class wordService {
-    constructor(private readonly prisma : prismaService){}
+    constructor(private readonly prisma : prismaService , private readonly LoggerSer : LoggerService){}
 
     async requestWord(newword : wordDto , userId : number): Promise<boolean>{
       console.log(userId);
@@ -39,8 +40,8 @@ export class wordService {
         return true;
     }
 
-    async getWord(word : string){
-      const findword = await this.prisma.requestWord.findFirst({
+    async getWord(word : string , req : Request , res : Response){
+      const reqword = await this.prisma.requestWord.findFirst({
         where : {
           word : {
             word
@@ -48,10 +49,23 @@ export class wordService {
           status : Status.ACEPTED
         }
       })
-      if (!findword){
-        throw new Error("can not find!");
+      //temp (prisma has some structure problem)
+      if (reqword){
+        const findword = await this.prisma.word.findFirst({
+          where : {
+            id : reqword.id
+          }
+        })      
+        await this.LoggerSer.getInfo(req ,res);
+        console.log(findword);
+        return findword;
       }
-      return findword;
+      // if (!findword){
+        const massage = "can not find!";
+        await this.LoggerSer.getError(req ,res , massage);
+        throw new Error(massage);
+      // }
+
     }
 
 }
