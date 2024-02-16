@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Body, Controller, Get, HttpCode, HttpStatus, Post } from "@nestjs/common";
-import { dto } from "src/dto";
+import { dto } from "../../src/dto";
 import { authService } from './auth.service';
 
 

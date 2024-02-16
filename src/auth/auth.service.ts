@@ -7,7 +7,7 @@ import * as bcrypt from "bcrypt"
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from 'typeorm/entities/User';
+import { User } from '../../typeorm/entities/User';
 import { Repository } from 'typeorm';
 
 

@@ -3,10 +3,10 @@ import { Controller, Get, Param, ParseUUIDPipe, Post, UseGuards } from "@nestjs/
 import { ACGuard, UseRoles } from "nest-access-control";
 import { managerService } from './manager.service';
 import { jwtAuthGuard } from './../auth/guards/jwt.guard';
-import { Roles } from "src/auth/enum/roles.enum";
-import { Role } from "src/auth/decorators";
-import { rolesGuard } from "src/auth/guards/roles.guard";
-import { emailPipe } from "src/auth/pipes";
+import { Roles } from "../auth/enum/roles.enum";
+import { Role } from "../auth/decorators";
+import { rolesGuard } from "../auth/guards/roles.guard";
+import { emailPipe } from "../auth/pipes";
 import {ApiParam} from "@nestjs/swagger"
 
 
@@ -61,6 +61,8 @@ export class managerController {
     async demoteAdmin(@Param("email" , new emailPipe()) email : string){
         return await this.managerS.demoteAdmin(email);
     }
+
+
 
 
 }

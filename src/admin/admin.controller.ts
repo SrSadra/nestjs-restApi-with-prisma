@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from "@nestjs/common";
+import { Controller, Get, Param, ParseIntPipe, Put, UseGuards } from "@nestjs/common";
 // import { UseRoles } from "nest-access-control";
 import { rolesGuard } from 'src/auth/guards/roles.guard';
 import { adminService } from './admin.service';
@@ -29,7 +29,8 @@ export class adminControler {
         // })
     @Put("requestword/accept/:wordId")
     async acceptWord(@Param("wordId" , new ParseIntPipe()) wordId : number){
-        return await this.adminS.acceptWord(wordId);
+        const {user} = 
+        return await this.adminS.acceptWord(wordId ,);
     }
 
 

@@ -26,7 +26,9 @@ model User {
   role String @default("USER")
 
   bookmarks Bookmark[]
-  requestedWord RequestWord[]
+  requestedWord Words[] @relation("creator")
+  acceptedByUser Words[] @relation("acceptedBy")
+  // acceptedWord Word[]
 }
 
 
@@ -52,7 +54,12 @@ model Word { // every word can have several translates & translates can have sev
   word String
   translates Translate[]
 
-  requested RequestWord? // in one to one relation we can have zero request too!
+  // creatorId Int 
+  // creator User @relation(fields: [creatorId] , references: [id])
+
+  requested Words?
+
+
 }
 
 model Translate {
@@ -78,18 +85,22 @@ model Example{
 } 
 
 
-model RequestWord{
+model Words{
   id Int @id@default(autoincrement())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  wordId Int @unique
-  word Word @relation(fields: [wordId] , references: [id])
 
   creatorId Int 
-  creator User @relation(fields: [creatorId] , references: [id])
+  creator User @relation("creator" , fields: [creatorId] , references: [id]) //When you define two relations between the same two models, you need to add the name argument in the @relation attribute to disambiguate them.
+
+  wordId Int @unique
+  word Word @relation(fields: [wordId] , references: [id]) // relation fields dont exist in database
 
   status Status
+
+  acceptedById Int?
+  accpetedBy User? @relation("acceptedBy" ,fields: [acceptedById] , references: [id]) // realtion name must be same on both side
 }
 
 

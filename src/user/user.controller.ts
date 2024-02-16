@@ -1,12 +1,11 @@
-import { dto, updateDto } from './../dto/auth.dto';
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Put, Req, UseGuards, UseInterceptors  } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Put, Req, UseGuards  } from "@nestjs/common";
 // import { AuthGuard } from "@nestjs/passport";
 import { Request } from "express";
 import { jwtAuthGuard } from './../auth/guards/index';
 import { userService } from './user.service';
 import {ApiOperation , ApiResponse , ApiBody} from "@nestjs/swagger"
-import { CacheTTL , CacheInterceptor } from '@nestjs/cache-manager';
+import { dto, updateDto } from './../dto/auth.dto';
 
 @Controller('users')
 export class userController{

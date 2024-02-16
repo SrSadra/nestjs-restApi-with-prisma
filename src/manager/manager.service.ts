@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import { Roles } from "src/auth/enum/roles.enum";
-import { prismaService } from "src/prisma/prisma.service";
+import { Roles } from "../auth/enum/roles.enum";
+import { prismaService } from "../prisma/prisma.service";
 
 
 

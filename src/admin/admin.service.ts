@@ -12,7 +12,7 @@ export class adminService {
        ){}
 
     async getRequestedWords(){
-        const words = await this.prismaS.requestWord.findMany();
+        const words = await this.prismaS.words.findMany();
         this.cacheManager.set("request-words" , words , 10); // third arg is ttl 
         const words2 = this.cacheManager.get("request-words");
         console.log(words2);
@@ -27,12 +27,13 @@ export class adminService {
         //   }
         // }
         // )
-        const findWord = await this.prismaS.requestWord.update({
+        const findWord = await this.prismaS.words.update({
           where : {
             wordId : wordId
           },
           data : {
-            status : Status.ACEPTED
+            status : Status.ACEPTED,
+            accpetedBy : 
           }
         })
         //delete
@@ -47,7 +48,7 @@ export class adminService {
     //       resource : "word" // it refrence to rbac-policy that we created
     //   })
     async deleteWord(wordId : number){
-      const findWord = await this.prismaS.requestWord.delete({
+      const findWord = await this.prismaS.words.delete({
         where : {
           wordId : wordId
         }

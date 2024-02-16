@@ -12,7 +12,7 @@ export class wordService {
 
     async requestWord(newword : wordDto , userId : number): Promise<boolean>{
       console.log(userId);
-        const requestedWord = await this.prisma.requestWord.create({
+        const requestedWord = await this.prisma.words.create({
             data: {
               word: {
                 create: {
@@ -41,7 +41,7 @@ export class wordService {
     }
 
     async getWord(word : string , req : Request , res : Response){
-      const reqword = await this.prisma.requestWord.findFirst({
+      const reqword = await this.prisma.words.findFirst({
         where : {
           word : {
             word
