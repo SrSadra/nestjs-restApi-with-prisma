@@ -31,7 +31,7 @@ export class dto {
         type : String
     })
     // @IsNotEmpty()
-    firstname : string;
+    firstname? : string;
 
 
     @ApiProperty({
@@ -41,7 +41,7 @@ export class dto {
         type : String
     })
     // @IsNotEmpty()
-    lastname : string;
+    lastname? : string;
 }
 
 export class updateDto{

@@ -27,17 +27,17 @@ export class adminService {
         //   }
         // }
         // )
-        const findWord = await this.prismaS.words.update({
-          where : {
-            wordId : wordId
-          },
-          data : {
-            status : Status.ACEPTED,
-            accpetedBy : 
-          }
-        })
-        //delete
-        return findWord;
+        // const findWord = await this.prismaS.words.update({
+        //   where : {
+        //     wordId : wordId
+        //   },
+        //   data : {
+        //     status : Status.ACEPTED,
+        //     accpetedBy : 
+        //   }
+        // })
+        // //delete
+        // return findWord;
       }
 
     //   @UseGuards(jwtAuthGuard , ACGuard) // acguard is for using rbac strategy we have

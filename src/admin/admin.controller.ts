@@ -29,7 +29,7 @@ export class adminControler {
         // })
     @Put("requestword/accept/:wordId")
     async acceptWord(@Param("wordId" , new ParseIntPipe()) wordId : number){
-        const {user} = 
+        // const {user} = 
         return await this.adminS.acceptWord(wordId ,);
     }
 

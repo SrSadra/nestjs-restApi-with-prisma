@@ -3,6 +3,8 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import {SwaggerModule , DocumentBuilder} from "@nestjs/swagger";
+// import session from 'express-session';
+// import passport from 'passport';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -17,6 +19,17 @@ async function bootstrap() {
   .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('documentation/swagger', app, document);
+
+  // app.use(session({
+  //   secret : "71,9479ch198h98,h",
+  //   resave : false, //Enabling the resave option forces the session to be saved back to the session store, even if the session was never modified during the request
+  //   saveUninitialized : false,
+  //   cookie : {
+  //     maxAge : 60000 
+  //   }
+  // }))
+  // app.use(passport.initialize());
+  // app.use(passport.session());
 
 
   await app.listen(30000);

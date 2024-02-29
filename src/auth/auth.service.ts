@@ -17,12 +17,11 @@ export class authService{
     // config: ConfigService;
     constructor(private readonly prisma : prismaService , private readonly jwt : JwtService , private readonly config : ConfigService , @InjectRepository(User) private readonly userRep : Repository<User>){} // last one is for using mysql functionality inside servises (see modules also)
 
-    async signup(dto : dto){// if we dont use try catch it will give us internal error that is not good error handling . (for exm if user try to make same acount twice)
+    async signup(dto : dto , type : number){// if we dont use try catch it will give us internal error that is not good error handling . (for exm if user try to make same acount twice)
         let user: any;
         try {
             const password = dto.password;
             const size: number = Number(this.config.get("SALT_PASSWORD"));
-            console.log(typeof size);
             // const salt:string = await bcrypt.genSalt(size);
             // console.log(salt);
             const hash = await bcrypt.hash(password , size);
@@ -32,25 +31,25 @@ export class authService{
                 firstname : dto.firstname,
                 lastname : dto.lastname
             }
-            user = await this.prisma.user.create({
+            if (type == 0){
+                user = await this.prisma.user.create({
                 data : {
                     email : data.email , 
                     passwrod : data.password,
                     firstname : data.firstname,
                     lastname : data.lastname 
-                }
-            })
-
-
-            const usermysql = this.userRep.create({
-                email : data.email , 
-                password : data.password,
-                firstname : data.firstname,
-                lastname : data.lastname 
-            })
-            await this.userRep.save(usermysql);
-
-
+                    }
+                })
+            }
+            else if (type == 1){
+                user = this.userRep.create({
+                    email : data.email , 
+                    password : data.password,
+                    firstname : data.firstname,
+                    lastname : data.lastname
+                })
+                await this.userRep.save(user);
+            }
         }catch(error){
             if (error instanceof PrismaClientKnownRequestError){
                 if (error.code == 'P2002'){
@@ -59,10 +58,6 @@ export class authService{
             }
             throw error;
         }
-
-
-        
-
         return this.jwtSign(user.email , user.id);
     }
 
@@ -72,12 +67,6 @@ export class authService{
                 email : dt.email
             }
         });
-
-        const userMysql = await this.userRep.find({
-                where : {
-                    email  : dt.email
-                } 
-        })
 
 
         if (!user){
@@ -90,6 +79,22 @@ export class authService{
         }
 
         return this.jwtSign(user.email , user.id);
+    }
+
+
+    async validateUser({email , name} : {email : string , name : string}){
+        console.log(email);
+        const user = await this.userRep.findOneBy({ // if you call (find) it throws an array!
+                email  : email
+        })
+        console.log(user);
+        if (!user){
+            console.log("alo");
+            return await this.signup({email : email , password : "000" , firstname : name} , 1);
+        }
+        console.log("alo2");
+        // console.log("user id is" ,user[0].id);
+        return user;
     }
 
 

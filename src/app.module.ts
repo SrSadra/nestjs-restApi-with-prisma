@@ -22,6 +22,7 @@ import {CacheModule} from "@nestjs/cache-manager"
 import { LoggerMiddleware } from 'src/middleware';
 import { LoggerModule } from './logger/logger.module';
 import { MongooseModule } from '@nestjs/mongoose';
+import { PassportModule } from '@nestjs/passport';
 
 
 @Module({
@@ -61,7 +62,9 @@ import { MongooseModule } from '@nestjs/mongoose';
       uri : configSer.get("MONGOODB_URL")
     }),
     inject : [ConfigService]
-})]
+}),
+  // PassportModule.register({session : true}) // this enables us to use session in strategies w/ passport
+]
  ,
   controllers: [AppController],
   providers: [AppService],
