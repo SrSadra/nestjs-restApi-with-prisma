@@ -86,7 +86,7 @@ model Example{
 
 
 model Words{
-  id Int @id@default(autoincrement())
+  id Int @id@default(autoincrement()) // id of request
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

@@ -1,20 +1,20 @@
 /* eslint-disable prettier/prettier */
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Put, Req, UseGuards  } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Req, Res, UseGuards  } from "@nestjs/common";
 // import { AuthGuard } from "@nestjs/passport";
-import { Request } from "express";
-import { jwtAuthGuard } from './../auth/guards/index';
+import { Request, Response } from "express";
+import { jwtAuthGuard } from '../../libs/shared/src/guards/index';
 import { userService } from './user.service';
 import {ApiOperation , ApiResponse , ApiBody} from "@nestjs/swagger"
-import { dto, updateDto } from './../dto/auth.dto';
+import { dto, updateDto } from '../../libs/shared/src/dto/auth.dto';
 
-@Controller('users')
+@Controller('user')
 export class userController{
     constructor(private readonly userSer : userService){}
     // @UseGuards(AuthGuard("jwtAuth"))// using string in guards can make errors so we need to make exclusive class for that guard(jwtAuth)
     @UseGuards(jwtAuthGuard)
     @Get('dashboard')
     getDashboard(@Req() req : Request){
-        return req.user;
+        return req.user;//need word
     }
 
 
@@ -53,5 +53,10 @@ export class userController{
     // @CacheTTL(100) // this is optional 
     async getUser(@Param("id") id : number){
         return await this.userSer.getUser(id);
+    }
+
+    @Post("logout")
+    logOut(@Res({passthrough: true}) res : Response){
+        res.cookie("cookieSession" , "" , {expires : new Date(Date.now())});
     }
 }

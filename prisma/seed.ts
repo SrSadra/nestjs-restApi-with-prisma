@@ -2,7 +2,7 @@
 import { PrismaClient } from '@prisma/client';
 import { faker} from "@faker-js/faker"
 import * as bcrypt from "bcrypt"
-import { Roles } from './../src/auth/enum/roles.enum';
+import { Roles } from '../libs/shared/src/enum/roles.enum';
 import { ConfigService } from '@nestjs/config';
 
 const prisma = new PrismaClient();

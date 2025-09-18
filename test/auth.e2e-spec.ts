@@ -1,5 +1,5 @@
 import { authModule } from '../src/auth/auth.module';
-import { User } from '../typeorm/entities/User';
+import { User } from '../libs/shared/src/typeorm/entities/User';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import * as request from 'supertest';

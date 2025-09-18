@@ -1,4 +1,4 @@
-import { User } from 'typeorm/entities/User';
+import { User } from '@app/shared/typeorm/entities/User';
 import { userModule } from './user.module';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';

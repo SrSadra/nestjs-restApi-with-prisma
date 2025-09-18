@@ -1,10 +1,10 @@
-/* eslint-disable prettier/prettier */
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import {SwaggerModule , DocumentBuilder} from "@nestjs/swagger";
-// import session from 'express-session';
-// import passport from 'passport';
+import * as session from 'express-session';
+import * as passport from 'passport';
+import * as cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -28,11 +28,16 @@ async function bootstrap() {
   //     maxAge : 60000 
   //   }
   // }))
-  // app.use(passport.initialize());
+  app.use(passport.initialize());
   // app.use(passport.session());
+  app.enableCors({
+    origin: "http://localhost:3000",
+    credentials: true
+  })
+  app.use(cookieParser());
 
 
-  await app.listen(30000);
+  await app.listen(8080);
 }
 bootstrap();
 
