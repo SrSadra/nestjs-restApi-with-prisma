@@ -23,6 +23,7 @@
     "rbac": "ts-node src/auth/strategy/rbac-policy.ts"
   },
   "dependencies": {
+    "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^3.0.1",
     "@nestjs/core": "^10.0.0",
@@ -35,6 +36,7 @@
     "@nestjs/typeorm": "^10.0.0",
     "@prisma/client": "^5.2.0",
     "bcrypt": "^5.1.1",
+    "cache-manager-redis-yet": "^5.1.5",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.0",
     "cookie-parser": "^1.4.6",

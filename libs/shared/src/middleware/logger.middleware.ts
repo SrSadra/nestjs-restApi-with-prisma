@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { Injectable, Logger, NestMiddleware } from "@nestjs/common";
 import { NextFunction, Request, Response } from "express";
 
@@ -16,6 +15,9 @@ export class LoggerMiddleware implements NestMiddleware {
             const contentLength = res.get("content-length");
 
             this.logger.log(`${method} ${originalUrl} ${statusCode} ${contentLength} - ${userAgent} ${ip}`);
+            if (method !== "GET") { // req has body
+                this.logger.warn("the body of above req is:", req.body);
+            }
         })
 
         next();

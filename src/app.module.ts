@@ -30,7 +30,7 @@ import { CommentEntity } from '@app/shared/typeorm/entities/Comment';
 import { RequestedWordEntity } from '@app/shared/typeorm/entities/RequestedWord';
 import { TranslateEntity } from '@app/shared/typeorm/entities/Translate';
 import { EventsEntity } from '@app/shared/typeorm/entities/Events';
-
+import { redisStore } from "cache-manager-redis-yet"
 
 @Module({
   imports: [authModule, userModule ,bookmarkModule, prismaModule, wordModule,ProfileModule,managerModule, adminModule,
@@ -42,12 +42,12 @@ import { EventsEntity } from '@app/shared/typeorm/entities/Events';
   TypeOrmModule.forRootAsync({
     imports: [ConfigModule],
     useFactory: (configService: ConfigService): any => ({
-      type: 'mysql', // type of sql
-      host: "localhost",
-      port: "3306",
-      username: configService.get("MYSQL_USERNAME"),
-      password: configService.get("MYSQL_PASSWORD"),
-      database: "nestjs",
+      type: 'mysql',
+      host: configService.get("DB_HOST") || 'localhost', // <-- will be 'mysql' inside docker
+      port: configService.get("DB_PORT") || 3306,
+      username:configService.get("DB_USER") || 'root',
+      password: configService.get("DB_PASSWORD") || 'rootpassword',
+      database: configService.get("DB_NAME") || 'mydb',
       entities: [UserEntity , Profile,WordEntity , ExampleEntity , CommentEntity , RequestedWordEntity , TranslateEntity , EventsEntity], // class that we want to make a table from them
       autoLoadEntities : true, // this will automatically add entities to array when we use that entity in forFeature method (recomended)
       //Note that entities that aren't registered through the forFeature() method, but are only referenced from the entity (via a relationship), won't be included by way of the autoLoadEntities setting.
@@ -56,34 +56,26 @@ import { EventsEntity } from '@app/shared/typeorm/entities/Events';
     inject: [ConfigService],
   })
   , 
-  CacheModule.register({
-    ttl : 60, //amount of time data stored in cache and then avicted 
-    max : 1000, // number of items stored in cache at once
-    isGlobal : true
-  }), 
-  // LoggerModule,
-//   MongooseModule.forRootAsync({ // must be async for using this configures
-//     imports: [ConfigModule] ,
-//     useFactory : (configSer : ConfigService) => ({
-//       uri : configSer.get("MONGOODB_URL")
-//     }),
-//     inject : [ConfigService]
-// }),
+    CacheModule.registerAsync({
+      useFactory: async (configSer: ConfigService) => ({
+        store: await redisStore({
+          url: configSer.get("REDIS_URI"),
+          ttl: 5000
+        }),
+      }),
+      inject: [ConfigService],
+      isGlobal: true,
+    }),
   PassportModule.register({session : true}), MainModule, // this enables us to use session in strategies w/ passport
 ]
  ,
   controllers: [AppController],
-  providers: [AppService,
-    // {
-    //   provide: "APP_GUARD",
-    //   useClass : ACGuard
-    // }
-  ],
+  providers: [AppService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(LoggerMiddleware)
-      .forRoutes("auth"); // if you want use this middleware for every route use *
+      .forRoutes("*") // if you want use this middleware for every route use *
   }
 }

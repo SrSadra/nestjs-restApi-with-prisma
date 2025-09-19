@@ -1,5 +1,5 @@
 import { ConfigService } from '@nestjs/config';
-import { ForbiddenException, Injectable, UnauthorizedException } from "@nestjs/common";
+import { ForbiddenException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { dto } from '@app/shared/dto';
 import * as bcrypt from "bcrypt"
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
@@ -14,14 +14,15 @@ import { userRepository } from '@app/shared/interfaces/repos/user.repository';
 
 
 @Injectable()// we use this injectable to import other services in this class constructor
-export class authService{
-    // config: ConfigService;
-    constructor(private readonly jwt : JwtService , private readonly config : ConfigService , private readonly userRep : userRepository,
-    private readonly profileRep : profileRepository,
-    private readonly dataSource : DataSource
-){} // last one is for using mysql functionality inside servises (see modules also)
+export class authService {
+    private readonly logger = new Logger(authService.name, { timestamp: true });
 
-    async signup(dto : dto , type : number){// if we dont use try catch it will give us internal error that is not good error handling . (for exm if user try to make same acount twice)
+    constructor(private readonly jwt: JwtService, private readonly config: ConfigService, private readonly userRep: userRepository,
+        private readonly profileRep: profileRepository,
+        private readonly dataSource: DataSource
+    ) { }
+
+    async signup(dto: dto, type: number) {// if we dont use try catch it will give us internal error that is not good error handling . (for exm if user try to make same acount twice)
         let user: UserEntity;
         const queryRunner = this.dataSource.createQueryRunner();
         await queryRunner.connect();
@@ -29,88 +30,69 @@ export class authService{
         try {
             const password = dto.password;
             const size: number = Number(this.config.get("SALT_PASSWORD"));
-            const hash = await bcrypt.hash(password , size);
-            const data =  {
-                email : dto.email,
-                password : hash,
-                firstname : dto.firstname,
-                lastname : dto.lastname
+            const hash = await bcrypt.hash(password, size);
+            const data = {
+                email: dto.email,
+                password: hash,
+                firstname: dto.firstname,
+                lastname: dto.lastname
             }
 
             // if (type == 0){
-                user = this.userRep.create(data);            
-                await queryRunner.manager.save(UserEntity , user);
-                const profile = this.profileRep.create({
-                    user: user,
-                    bio: ""
-                });
-                // profile.role = "ADMIN";
-                await queryRunner.manager.save(Profile , profile);
-                await queryRunner.commitTransaction();  
-                return user;
-                // return await this.jwtSign(user.email , user.id);
+            user = this.userRep.create(data);
+            await queryRunner.manager.save(UserEntity, user);
+            const profile = this.profileRep.create({
+                user: user,
+                bio: ""
+            });
+            // profile.role = "ADMIN";
+            await queryRunner.manager.save(Profile, profile);
+            await queryRunner.commitTransaction();
+            this.logger.log("sign up user with email", user.email);
+            return user;
+            // return await this.jwtSign(user.email , user.id);
             // }
             // else if (type == 1){
             //     user = this.userRep.create(data);
             //     return await this.userRep.save(user);
             // }
-        }catch(error){
+        } catch (error) {
             queryRunner.rollbackTransaction();
-            if (error instanceof PrismaClientKnownRequestError){
-                if (error.code == 'P2002'){
+            if (error instanceof PrismaClientKnownRequestError) {
+                if (error.code == 'P2002') {
                     throw new ForbiddenException("credential has taken");
                 }
             }
             throw error;
-        }finally{
+        } finally {
             queryRunner.release();
         }
-        
+
     }
 
-    async signIn(dt: authLoginDto){
+    async signIn(dt: authLoginDto) {
         const user = await this.userRep.getUserWithPassword(dt.email);
 
 
-        if (!user){
+        if (!user) {
+            this.logger.error("this user ", user, "doesnt exist");
             throw new UnauthorizedException("credential incorrect");
         }
-        console.log(user , "daim");
-        
-        const result = await bcrypt.compare(dt.password , user.password);
-        console.log(result);
-        
-        if (!result){
+        const result = await bcrypt.compare(dt.password, user.password);
+        if (!result) {
+            this.logger.error("this user ", user, "entered incorrect password");
             throw new UnauthorizedException("Password incorrect");
         }
-        return this.jwtSign(user.email , user.id);
+        this.logger.log("user", user, "signed in");
+        return this.jwtSign(user.email, user.id);
 
     }
 
-
-    async validateUser({email , name} : {email : string , name : string}) : Promise<UserEntity>{
-        console.log(email);
-        const user = await this.userRep.findByCondition({ // if you call (find) it throws an array!
-            where: {email}
-        })
-        console.log(user);
-        if (!user){
-            console.log("alo");
-            // user = await this.signup({email : email , password : "000" , firstname : name} , 1);
-        }
-        console.log("alo2");
-        // console.log("user id is" ,user[0].id);
-        // this.jwtSign(email , user.id);
-        // return await this.jwtSign(email , user.id);
-        return user;
-    }
-
-
-    async jwtSign(email : string , userId : number): Promise<string>{
-        const payload = {id : userId , email}//id sub
-        return await this.jwt.signAsync(payload ,{
-            expiresIn : 60 * 60 * 10000 * 24,
-            secret : this.config.get("JWT_SECRET")
+    async jwtSign(email: string, userId: number): Promise<string> {
+        const payload = { id: userId, email }//id sub
+        return await this.jwt.signAsync(payload, {
+            expiresIn: 60 * 60 * 10000 * 24,
+            secret: this.config.get("JWT_SECRET")
         });
     }
 }

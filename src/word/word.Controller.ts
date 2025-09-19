@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { Body, Controller, Get, Post, Query, Req, Res, UseGuards, UseInterceptors } from "@nestjs/common";
 // import { ACGuard, UseRoles } from "nest-access-control";
 import { wordDto } from "../../libs/shared/src/dto";
