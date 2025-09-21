@@ -3,7 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { prismaService } from '../prisma/prisma.service';
 import { profileRepository } from '@app/shared/interfaces/repos/profile.repository';
 import { userRepository } from '@app/shared/interfaces/repos/user.repository';
 import { Request } from 'express';

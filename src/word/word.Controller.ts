@@ -58,11 +58,11 @@ export class wordController {
 
     // @UseInterceptors(CacheInterceptor)
     // @CacheTTL(3600)
-    @Get("dictionary/word")
-    async getWord(@Query() query : findWord , @Req() req : Request , @Res() res : Response){
-        // console.log(query.name);
-        return await this.wordSer.getWord(query.name , req , res);
-    }
+    // @Get("dictionary/word")
+    // async getWord(@Query() query : findWord , @Req() req : Request , @Res() res : Response){
+    //     // console.log(query.name);
+    //     return await this.wordSer.getWord(query.name , req , res);
+    // }
 
 
 

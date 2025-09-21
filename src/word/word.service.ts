@@ -1,8 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import {  wordDto } from "@app/shared/dto";
-import { Status} from '@prisma/client'; // use npx prisma generate to access models and enums inside prisma as type
-import { prismaService } from '../../libs/shared/src/prisma/prisma.service';
+// import { Status} from '@prisma/client'; // use npx prisma generate to access models and enums inside prisma as type
 // import { LoggerService } from './../logger/logger.service';
 import { Request , Response } from "express";
 import { InjectRepository } from "@nestjs/typeorm";
@@ -14,10 +13,11 @@ import { TranslateEntity } from "@app/shared/typeorm/entities/Translate";
 import { ExampleEntity } from "@app/shared/typeorm/entities/Example";
 import { wordRepository } from "@app/shared/interfaces/repos/word.repository";
 import { PaginationDto } from "@app/shared/dto/pagination.dto";
+// import { Status } from "@prisma/client";
 
 @Injectable()
 export class wordService {
-    constructor(private readonly prisma : prismaService ,
+    constructor(
       @InjectRepository(Profile) private readonly profileRep : Repository<Profile>,
       @InjectRepository(RequestedWordEntity) private readonly reqWordRep : Repository<RequestedWordEntity>,
       private readonly wordRep : wordRepository
@@ -117,32 +117,32 @@ export class wordService {
     return await this.wordRep.findLatestNWords(take);
   }
 
-    async getWord(word : string , req : Request , res : Response){
-      const reqword = await this.prisma.words.findFirst({
-        where : {
-          word : {
-            word
-          },
-          status : Status.ACEPTED
-        }
-      });
-      if (reqword){
-        const findword = await this.prisma.word.findFirst({
-          where : {
-            id : reqword.id
-          }
-        })      
-        // await this.LoggerSer.getInfo(req ,res);
-        console.log(findword);
-        return findword;
-      }
-      // if (!findword){
-        const massage = "can not find!";
-        // await this.LoggerSer.getError(req ,res , massage);
-        // throw new Error(massage);
-      // }
+    // async getWord(word : string , req : Request , res : Response){
+    //   const reqword = await this.prisma.words.findFirst({
+    //     where : {
+    //       word : {
+    //         word
+    //       },
+    //       status : Status.ACEPTED
+    //     }
+    //   });
+    //   if (reqword){
+    //     const findword = await this.prisma.word.findFirst({
+    //       where : {
+    //         id : reqword.id
+    //       }
+    //     })      
+    //     // await this.LoggerSer.getInfo(req ,res);
+    //     console.log(findword);
+    //     return findword;
+    //   }
+    //   // if (!findword){
+    //     const massage = "can not find!";
+    //     // await this.LoggerSer.getError(req ,res , massage);
+    //     // throw new Error(massage);
+    //   // }
 
-    }
+    // }
 
 }
 

@@ -6,8 +6,6 @@ import {
   NotFoundException,
   UseInterceptors,
 } from '@nestjs/common';
-import { Status } from '@prisma/client';
-import { prismaService } from '../../libs/shared/src/prisma/prisma.service';
 import {
   CacheInterceptor,
   CacheTTL,

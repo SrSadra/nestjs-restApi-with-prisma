@@ -2,7 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGene
 import { Profile } from "./Profile";
 import { CommentEntity } from "./Comment";
 import { ExampleEntity } from "./Example";
-import { Example } from "@prisma/client";
+
 import { WordEntity } from "./Word";
 import { RequestedWordEntity } from "./RequestedWord";
 

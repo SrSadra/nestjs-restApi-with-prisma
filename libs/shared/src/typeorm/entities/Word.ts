@@ -1,8 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Profile } from "./Profile";
 import { CommentEntity } from "./Comment";
-import { ExampleEntity } from "./Example";
-import { Example } from "@prisma/client";
 import { TranslateEntity } from "./Translate";
 
 @Entity({name : "word"}) // name of table 

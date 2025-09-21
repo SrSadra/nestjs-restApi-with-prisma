@@ -18,11 +18,11 @@ export class managerController {
     constructor(private readonly managerS : managerService){}
 
     
-    // @Role(Roles.Manager)
-    @Post("promote/:email")
-    async promoteUser(@Param("email" , new emailPipe()) email : string){// this is temporal
-        return await this.managerS.promoteUser(email);
-    }
+    // // @Role(Roles.Manager)
+    // @Post("promote/:email")
+    // async promoteUser(@Param("email" , new emailPipe()) email : string){// this is temporal
+    //     return await this.managerS.promoteUser(email);
+    // }
 
     // @UseGuards(ACGuard)
 
@@ -32,11 +32,11 @@ export class managerController {
     //     possession : "any"
     // })
 
-    // @Role(Roles.Manager)
-    @Get("admins")
-    async getAdmins(){
-        return await this.managerS.getAdmins();
-    }
+    // // @Role(Roles.Manager)
+    // @Get("admins")
+    // async getAdmins(){
+    //     return await this.managerS.getAdmins();
+    // }
 
 
 //     @UseRoles({
@@ -46,17 +46,17 @@ export class managerController {
 //     })
 
 
-    // @Role(Roles.Manager)
-    @Post("demote/:email")
-    @ApiParam({
-        required: true, description: "email of admin that will be demoted",
-        type: String,
-        name: 'email',
-        example : "alex123@gmail.com"
-    })
-    async demoteAdmin(@Param("email" , new emailPipe()) email : string){
-        return await this.managerS.demoteAdmin(email);
-    }
+    // // @Role(Roles.Manager)
+    // @Post("demote/:email")
+    // @ApiParam({
+    //     required: true, description: "email of admin that will be demoted",
+    //     type: String,
+    //     name: 'email',
+    //     example : "alex123@gmail.com"
+    // })
+    // async demoteAdmin(@Param("email" , new emailPipe()) email : string){
+    //     return await this.managerS.demoteAdmin(email);
+    // }
 
 
 

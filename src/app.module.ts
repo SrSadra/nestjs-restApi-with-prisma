@@ -1,7 +1,5 @@
 import { adminModule } from './admin/admin.module';
 import { managerModule } from './manager/manager.module';
-/* eslint-disable prettier/prettier */
-import { prismaModule } from '../libs/shared/src/prisma/prisma.module';
 import { bookmarkModule } from './bookmark/bookmark.module';
 import { userModule } from './user/user.module';
 import { authModule } from './auth/auth.module';
@@ -31,30 +29,34 @@ import { RequestedWordEntity } from '@app/shared/typeorm/entities/RequestedWord'
 import { TranslateEntity } from '@app/shared/typeorm/entities/Translate';
 import { EventsEntity } from '@app/shared/typeorm/entities/Events';
 import { redisStore } from "cache-manager-redis-yet"
+import { dataSourceOption } from '@app/shared/typeorm/datasource';
 
 @Module({
-  imports: [authModule, userModule ,bookmarkModule, prismaModule, wordModule,ProfileModule,managerModule, adminModule,
+  imports: [authModule, userModule, bookmarkModule
+    // , prismaModule
+    , wordModule, ProfileModule, managerModule, adminModule,
     ConfigModule.forRoot({
       isGlobal: true // because we want configService maybe in all of our classes we should make it global (if we use @global that makes all other import global as well)
     },
     ) ,
 
-  TypeOrmModule.forRootAsync({
-    imports: [ConfigModule],
-    useFactory: (configService: ConfigService): any => ({
-      type: 'mysql',
-      host: configService.get("DB_HOST") || 'localhost', // <-- will be 'mysql' inside docker
-      port: configService.get("DB_PORT") || 3306,
-      username:configService.get("DB_USER") || 'root',
-      password: configService.get("DB_PASSWORD") || 'rootpassword',
-      database: configService.get("DB_NAME") || 'mydb',
-      entities: [UserEntity , Profile,WordEntity , ExampleEntity , CommentEntity , RequestedWordEntity , TranslateEntity , EventsEntity], // class that we want to make a table from them
-      autoLoadEntities : true, // this will automatically add entities to array when we use that entity in forFeature method (recomended)
-      //Note that entities that aren't registered through the forFeature() method, but are only referenced from the entity (via a relationship), won't be included by way of the autoLoadEntities setting.
-      // synchronize: true, // if we modify any entities it update synchronozily tables in db
-    }),
-    inject: [ConfigService],
-  })
+  // TypeOrmModule.forRootAsync({
+  //   imports: [ConfigModule],
+  //   useFactory: (configService: ConfigService): any => ({
+  //     type: 'mysql',
+  //     host: configService.get("DB_HOST") || 'localhost', // <-- will be 'mysql' inside docker
+  //     port: configService.get("DB_PORT") || 3306,
+  //     username:configService.get("DB_USER") || 'root',
+  //     password: configService.get("DB_PASSWORD") || 'rootpassword',
+  //     database: configService.get("DB_NAME") || 'mydb',
+  //     entities: [UserEntity , Profile,WordEntity , ExampleEntity , CommentEntity , RequestedWordEntity , TranslateEntity , EventsEntity], // class that we want to make a table from them
+  //     autoLoadEntities : true, // this will automatically add entities to array when we use that entity in forFeature method (recomended)
+  //     //Note that entities that aren't registered through the forFeature() method, but are only referenced from the entity (via a relationship), won't be included by way of the autoLoadEntities setting.
+  //     // synchronize: true, // if we modify any entities it update synchronozily tables in db
+  //   }),
+  //   inject: [ConfigService],
+    // })
+    TypeOrmModule.forRoot(dataSourceOption)
   , 
     CacheModule.registerAsync({
       useFactory: async (configSer: ConfigService) => ({

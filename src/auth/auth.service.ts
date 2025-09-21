@@ -2,7 +2,6 @@ import { ConfigService } from '@nestjs/config';
 import { ForbiddenException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { dto } from '@app/shared/dto';
 import * as bcrypt from "bcrypt"
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import { JwtService } from '@nestjs/jwt';
 import { UserEntity } from '../../libs/shared/src/typeorm/entities/User';
 import { DataSource, Repository } from 'typeorm';
@@ -58,12 +57,8 @@ export class authService {
             // }
         } catch (error) {
             queryRunner.rollbackTransaction();
-            if (error instanceof PrismaClientKnownRequestError) {
-                if (error.code == 'P2002') {
-                    throw new ForbiddenException("credential has taken");
-                }
-            }
-            throw error;
+            throw new ForbiddenException("credential has taken");
+            // throw error;
         } finally {
             queryRunner.release();
         }

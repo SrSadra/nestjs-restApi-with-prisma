@@ -1,8 +1,7 @@
-/* eslint-disable prettier/prettier */
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
-import { prismaService } from '../prisma/prisma.service';
+// import { prismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 
@@ -10,7 +9,9 @@ import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class rolesGuard implements CanActivate {
-    constructor(private reflector : Reflector ,private jwtService: JwtService , private config : ConfigService , private prisma : prismaService){}
+    constructor(private reflector: Reflector, private jwtService: JwtService, private config: ConfigService
+        // , private prisma: prismaService
+    ) { }
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
         try{
@@ -26,16 +27,16 @@ export class rolesGuard implements CanActivate {
                     secret : this.config.get("JWT_SECRET")
                 }
             )
-            const user = await this.prisma.user.findFirst({
-                where : {
-                    email : payload.email
-                }
-            });
-            if (roles.includes(user.role)){
+            // const user = await this.prisma.user.findFirst({
+            //     where : {
+            //         email : payload.email
+            //     }
+            // });
+            // if (roles.includes(user.role)){
                 console.log("can go");
                 
                 return true
-            }
+            // }
         }catch (err){
             throw new UnauthorizedException();
         }

@@ -2,7 +2,10 @@
 .gitignore
 .dockerignore
 package-lock.json
+.prettierrc
 
+
+Dockerfile
 node_modules
 dist.do
 *.env

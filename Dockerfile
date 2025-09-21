@@ -10,13 +10,14 @@ COPY package*.json ./
 #install dependencies
 RUN npm install
 
+
 #copy project files
 COPY . .
 
 # Build the app
 RUN npm run build
 
-# CMD ["npm", "run", "start:dev"]
+CMD ["npm", "run", "start:dev"]
 
 # Production image
 FROM node:18-alpine AS production
@@ -28,6 +29,7 @@ COPY package*.json ./
 
 # Install only production dependencies
 RUN npm install --only=production
+
 
 # Copy build output from builder
 COPY --from=builder /app/dist ./dist
